@@ -1,24 +1,31 @@
 import { useEffect, useState } from 'react'
+import Link from './Link'
 import ThemeToggle from './ThemeToggle'
+import { useLocation } from '../lib/router'
 
 const links = [
-  { href: '#about', label: 'About' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#achievements', label: 'Achievements' },
-  { href: '#contact', label: 'Contact' },
+  { to: '/#about', label: 'About' },
+  { to: '/#projects', label: 'Projects' },
+  { to: '/#experience', label: 'Experience' },
+  { to: '/designs', label: 'Designs' },
+  { to: '/#skills', label: 'Skills' },
+  { to: '/#achievements', label: 'Achievements' },
+  { to: '/#contact', label: 'Contact' },
 ]
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  const linkClass = (to: string) =>
+    `transition-colors ${to === pathname ? 'text-text' : 'hover:text-text'}`
 
   return (
     <header
@@ -27,17 +34,17 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
-        <a href="#top" className="font-display font-semibold text-lg tracking-tight">
+        <Link to="/" className="font-display font-semibold text-lg tracking-tight">
           Muditha<span className="text-accent"> Kandewatta</span>
-        </a>
+        </Link>
 
         <div className="flex items-center gap-6">
-          <ul className="hidden md:flex items-center gap-8 text-sm text-text-muted">
+          <ul className="hidden md:flex items-center gap-7 text-sm text-text-muted">
             {links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className="hover:text-text transition-colors">
+              <li key={link.to}>
+                <Link to={link.to} className={linkClass(link.to)}>
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -63,14 +70,14 @@ export default function Navbar() {
       {open && (
         <ul className="md:hidden flex flex-col gap-1 px-6 pb-4 text-sm text-text-muted bg-bg/95 border-b border-border">
           {links.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="block py-2 hover:text-text transition-colors"
+            <li key={link.to}>
+              <Link
+                to={link.to}
+                className={`block py-2 ${linkClass(link.to)}`}
                 onClick={() => setOpen(false)}
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

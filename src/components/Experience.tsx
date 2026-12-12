@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion'
+import { FiArrowRight } from 'react-icons/fi'
+import Link from './Link'
 import { aiesecExperience } from '../data/experience'
 import { createImageResolver } from '../lib/images'
 
@@ -30,6 +32,12 @@ export default function Experience() {
         >
           AIESEC Journey
         </motion.h2>
+        <Link
+          to="/designs"
+          className="inline-flex items-center gap-1.5 mt-4 text-sm text-accent hover:opacity-80 transition-opacity"
+        >
+          See the designs I made <FiArrowRight size={14} />
+        </Link>
       </div>
 
       <div className="relative pl-8 sm:pl-10">

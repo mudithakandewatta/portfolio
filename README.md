@@ -23,6 +23,9 @@ Edit [`src/data/projects.ts`](src/data/projects.ts). Each entry has `title`, `de
 
 Replace the placeholder screenshots in [`src/assets/projects/`](src/assets/projects/) with real ones. Drop in a file named to match the `image` slug (e.g. `healthlink.png`, `healthlink.jpg`, or `healthlink.jpeg` all work) — extension doesn't matter, it's resolved automatically.
 
+### 2b. Designs page (`/designs`)
+Each set lives in its own folder, [`src/assets/designs/<slug>/`](src/assets/designs/). Drop images in (`1.png`, `2.png`, … — numeric filename order, any of png/jpg/jpeg/webp/svg). Titles, descriptions, tools and format (`story` = 9:16, `post` = 4:5) are in [`src/data/designs.ts`](src/data/designs.ts); a new set needs an entry there plus a folder named after its `slug`.
+
 ### 3. AIESEC / experience timeline
 Edit [`src/data/experience.ts`](src/data/experience.ts). Each entry has `role`, `organization`, `period`, `description`, `bullets`, and an `image` slug, resolved the same way from [`src/assets/experience/`](src/assets/experience/).
 

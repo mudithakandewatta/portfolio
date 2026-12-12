@@ -12,7 +12,7 @@ export const aiesecExperience: ExperienceItem[] = [
   {
     role: 'Graphic Designer – National B2C Team',
     organization: 'AIESEC in Sri Lanka',
-    period: 'Feb 2026 — Present',
+    period: 'Feb 2026 — Jul 2026',
     image: 'graphic-designer',
     description:
       'Leading B2B initiatives and designing client-facing marketing material for the national B2C team.',
@@ -23,7 +23,7 @@ export const aiesecExperience: ExperienceItem[] = [
   },
   {
     role: "Marketing Organizing Committee Vice President (OCVP) – SHEvolve '26",
-    organization: 'AIESEC in Colombo Central',
+    organization: 'AIESEC in University of Colombo',
     period: 'Jan 2026 — May 2026',
     image: 'ocvp',
     description: "Led the marketing function for SHEvolve '26, a flagship AIESEC conference.",
@@ -34,8 +34,8 @@ export const aiesecExperience: ExperienceItem[] = [
   },
   {
     role: 'Business to Customer Specialist – Outgoing Global Volunteer',
-    organization: 'AIESEC in Colombo Central',
-    period: 'Jan 2026 — Present',
+    organization: 'AIESEC in University of Colombo',
+    period: 'Jan 2026 — Jul 2026',
     image: 'b2c-specialist',
     description: 'Driving digital campaigns and team coordination for the Outgoing Global Volunteer program.',
     bullets: [
@@ -45,7 +45,7 @@ export const aiesecExperience: ExperienceItem[] = [
   },
   {
     role: 'Business to Business and Analytics Lead – Outgoing Global Talent Business to Customer',
-    organization: 'AIESEC in Colombo Central',
+    organization: 'AIESEC in University of Colombo',
     period: 'Feb 2024 — Dec 2024',
     image: 'b2b-analytics-lead',
     description: 'Led B2B outreach and analytics for the Outgoing Global Talent Business to Customer function.',
@@ -56,7 +56,7 @@ export const aiesecExperience: ExperienceItem[] = [
   },
   {
     role: 'Video Editor – Showcasing Team',
-    organization: 'AIESEC in Colombo Central',
+    organization: 'AIESEC in University of Colombo',
     period: 'Feb 2024 — Dec 2024',
     image: 'video-editor',
     description: 'Produced promotional and event-highlight video content for exchange and volunteer programs.',

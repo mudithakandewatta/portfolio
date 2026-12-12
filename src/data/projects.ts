@@ -9,91 +9,58 @@ export interface Project {
   featured?: boolean
 }
 
-// Add your real GitHub/demo links once available — left blank rather than guessed.
+const GITHUB = 'https://github.com/Muditha-Sankalpa'
+
 export const projects: Project[] = [
   {
     title: 'Crop Disease Detection',
     description:
-      'A CNN-based classifier that detects 38 crop diseases from a leaf photo, served through a Flask app. Includes a human-in-the-loop feedback system — users confirm or correct each prediction, and corrections feed a retraining pipeline that improves the model over time.',
+      'A CNN classifier for 38 crop diseases across 14 crops (87K+ images), deployed as a Streamlit app with confidence-aware predictions and a user feedback loop for continual fine-tuning.',
     image: 'crop-disease-detection',
-    tags: ['Python', 'TensorFlow', 'Keras', 'CNN', 'OpenCV', 'Flask', 'Human-in-the-loop', 'Model Fine-tuning'],
-    github: '',
-    demo: '',
+    tags: ['Python', 'TensorFlow', 'Keras', 'CNN', 'Streamlit', 'scikit-learn'],
+    github: `${GITHUB}/crop-disease-detection`,
     featured: true,
   },
   {
     title: 'HealthLink – Smart Healthcare Platform',
     description:
-      'A healthcare management platform built for a real-world client on the MERN stack, with patient management, appointment scheduling, and doctor record handling. Integrated a machine learning-based doctor recommendation feature. Role: Team Leader.',
+      'A MERN healthcare platform built for a real client: patient management, appointment scheduling and doctor records, plus a Python ML doctor-recommendation API. Led a team of 4.',
     image: 'healthlink',
-    tags: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Python (ML API)', 'JWT'],
-    github: '',
-    demo: '',
+    tags: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Python (ML API)', 'JWT', 'Docker'],
+    github: `${GITHUB}/HealthLink-Secure`,
     featured: true,
   },
   {
-    title: 'Regression & ANOVA Engine with Agentic AI Layer',
+    title: 'RegressAI – Regression & ANOVA Engine',
     description:
-      'A statistical analysis tool that runs regression and ANOVA on uploaded datasets, with an AI agent layer that explains the results in plain language.',
+      'A statistical engine built from first principles in Java (matrix-based OLS, ANOVA, diagnostics, stepwise selection) with a Spring AI agent that fits models through tool calling.',
     image: 'anova-engine',
-    tags: ['Python', 'AI Agents', 'Data Analysis'],
-    github: '',
-    demo: '',
+    tags: ['Java', 'Spring Boot', 'Spring AI', 'Spring Data JPA', 'REST APIs'],
+    github: `${GITHUB}/RegressAI`,
     featured: true,
   },
   {
     title: 'UniFind – Campus Lost & Found',
     description:
-      'A moderated lost-and-found platform for the University of Colombo, replacing scattered social media posts and notice boards with a single verified, auditable system. Set up Git Flow branching, GitHub Actions CI, and the shared component library used across the app.',
+      'A moderated lost-and-found platform for the University of Colombo with RBAC, audit logging, an admin dashboard and a claims review workflow, backed by Git Flow and GitHub Actions CI.',
     image: 'campus-lost-and-found',
-    tags: ['Node.js', 'Express.js', 'MongoDB Atlas', 'React 18', 'Vite', 'JWT'],
-    github: '',
-    demo: '',
-    featured: true,
+    tags: ['Node.js', 'Express.js', 'MongoDB Atlas', 'React 18', 'Vite', 'JWT', 'GitHub Actions'],
+    github: `${GITHUB}/campus-lost-and-found`,
   },
   {
-    title: 'Event Management System',
+    title: 'MediShare – Medicine Redistribution Platform',
     description:
-      'A web-based event management system handling event creation and schedule management, with user authentication, event CRUD operations, and an admin dashboard for managing events and attendees. Role: Team Leader.',
-    image: 'event-management',
-    tags: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
-    github: '',
-    demo: '',
+      'A platform connecting hospitals, clinics, pharmacies and NGOs to redistribute surplus and near-expiry medicine. Owned the Facility Registration & Profile Management module end-to-end.',
+    image: 'medishare',
+    tags: ['Java', 'Spring Boot', 'Spring Security (JWT)', 'Hibernate', 'MySQL', 'React'],
+    github: `${GITHUB}/Medicine-Redistribution-System`,
   },
   {
-    title: 'Personal Finance Tracker Mobile App',
+    title: 'Brain Tumour MRI Classification',
     description:
-      'A mobile app for tracking income, expenses, budget limits, and category-wise spending with persistent local storage, JSON export/import, and a fragment-based architecture with bottom navigation.',
-    image: 'personal-finance-tracker',
-    tags: ['Kotlin', 'Android Studio', 'XML', 'SharedPreferences'],
-    github: '',
-    demo: '',
-  },
-  {
-    title: 'Online Computer Spare Parts Management System',
-    description:
-      'A group project web system for managing computer spare parts inventory, orders, and stock updates, with secure admin/user roles, product listing, and real-time order processing.',
-    image: 'computer-spare-parts',
-    tags: ['Java Servlets', 'JSP', 'Apache Tomcat', 'MySQL'],
-    github: '',
-    demo: '',
-  },
-  {
-    title: 'Routify – Cycling Web App',
-    description:
-      'A full-stack cycling platform supporting route sharing, ride tracking, and community engagement among cyclists, with authentication, an interactive UI, and dynamic route/activity data. Role: Team Leader.',
-    image: 'routify',
-    tags: ['MongoDB', 'Express.js', 'React', 'Node.js', 'JWT'],
-    github: '',
-    demo: '',
-  },
-  {
-    title: 'Personal Bookshelf Manager',
-    description:
-      'A personal library app to catalog, search, and track books you own or want to read, with an AI-assisted version that scans book spines to add them automatically.',
-    image: 'bookshelf-manager',
-    tags: ['React', 'TypeScript', 'Computer Vision'],
-    github: '',
-    demo: '',
+      'Fine-tuned an ImageNet-pretrained ResNet-50 to classify brain MRI scans into 4 classes, reaching 94% test accuracy (macro F1 0.94) and benchmarked against a custom CNN, VGG-16 and EfficientNet-B0.',
+    image: 'brain-tumour-mri',
+    tags: ['Python', 'PyTorch', 'ResNet-50', 'Transfer Learning', 'scikit-learn'],
+    github: `${GITHUB}/brain-tumour-mri-classification`,
   },
 ]

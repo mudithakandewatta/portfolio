@@ -17,26 +17,44 @@ export const profile = {
 export const skills: { category: string; items: string[] }[] = [
   {
     category: 'Languages',
-    items: ['JavaScript', 'TypeScript', 'Python', 'Java', 'SQL'],
+    items: ['Java', 'Python', 'JavaScript', 'TypeScript', 'C++', 'SQL'],
   },
   {
     category: 'Frontend',
-    items: ['React', 'React Native', 'Next.js', 'HTML/CSS'],
+    items: ['React', 'React Native', 'HTML5', 'CSS3', 'Responsive Design'],
   },
   {
-    category: 'Backend',
-    items: ['Node.js', 'Express.js', 'Spring Boot', 'REST APIs', 'Microservices'],
+    category: 'Backend & APIs',
+    items: ['Node.js', 'Express.js', 'Spring Boot', 'FastAPI', 'REST APIs', 'JWT Authentication', 'Microservices'],
   },
   {
     category: 'Databases',
-    items: ['MongoDB', 'MySQL', 'Redis'],
+    items: ['MySQL', 'MongoDB', 'Neo4j', 'SQLite', 'NoSQL'],
   },
   {
-    category: 'DevOps & Testing',
-    items: ['Git', 'Docker', 'Kubernetes', 'GitHub Actions', 'Jest', 'Playwright'],
+    category: 'AI / Machine Learning',
+    items: [
+      'Machine Learning',
+      'Deep Learning',
+      'NLP',
+      'Computer Vision',
+      'PyTorch',
+      'TensorFlow',
+      'Keras',
+      'scikit-learn',
+      'Hugging Face',
+      'RAG',
+      'LLMs',
+      'Spring AI',
+      'Streamlit',
+    ],
   },
   {
-    category: 'AI & Tools',
-    items: ['Python', 'Machine Learning', 'Deep Learning', 'Gemini API', 'Figma'],
+    category: 'Data & Analytics',
+    items: ['Pandas', 'NumPy', 'Matplotlib', 'Power BI', 'Excel', 'SPSS', 'Statistical Analysis'],
+  },
+  {
+    category: 'DevOps & Tools',
+    items: ['Git', 'GitHub Actions', 'CI/CD', 'Docker', 'Postman', 'Figma', 'Jira', 'Agile/Scrum'],
   },
 ]
