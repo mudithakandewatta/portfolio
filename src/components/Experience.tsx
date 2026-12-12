@@ -59,7 +59,8 @@ export default function Experience() {
                 <img
                   src={resolveExperienceImage(item.image)}
                   alt={item.role}
-                  className="h-32 w-full sm:h-28 sm:w-40 rounded-xl object-cover border border-border shrink-0"
+                  style={{ objectPosition: item.imagePosition }}
+                  className="h-52 w-full sm:h-28 sm:w-40 rounded-xl object-cover border border-border shrink-0"
                   loading="lazy"
                 />
                 <div className="flex-1">
