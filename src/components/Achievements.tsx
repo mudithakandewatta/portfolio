@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion'
+import { focusFor } from '../data/achievements'
 
 // Auto-discovers every image dropped into src/assets/achievements/ at build time —
-// no code changes needed, just add a file there and reload.
+// no code changes needed, just add a file there and reload. Each photo fills the frame;
+// where it is anchored (so faces stay visible) comes from src/data/achievements.ts.
 const modules = import.meta.glob('../assets/achievements/*.{png,jpg,jpeg,webp,svg}', {
   eager: true,
   import: 'default',
@@ -9,7 +11,7 @@ const modules = import.meta.glob('../assets/achievements/*.{png,jpg,jpeg,webp,sv
 
 const images = Object.keys(modules)
   .sort()
-  .map((key) => modules[key])
+  .map((key) => ({ src: modules[key], ...focusFor(key.split('/').pop() ?? '') }))
 
 export default function Achievements() {
   if (images.length === 0) return null
@@ -45,12 +47,20 @@ export default function Achievements() {
           animate={{ x: ['0%', '-50%'] }}
           transition={{ duration: images.length * 6, repeat: Infinity, ease: 'linear' }}
         >
-          {track.map((src, i) => (
+          {track.map(({ src, position, portrait }, i) => (
             <div
               key={i}
-              className="h-56 w-80 shrink-0 rounded-2xl overflow-hidden border border-border bg-surface"
+              className={`h-56 shrink-0 rounded-2xl overflow-hidden border border-border bg-surface ${
+                portrait ? 'w-60' : 'w-80'
+              }`}
             >
-              <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" />
+              <img
+                src={src}
+                alt=""
+                loading="lazy"
+                style={{ objectPosition: position }}
+                className="h-full w-full object-cover"
+              />
             </div>
           ))}
         </motion.div>

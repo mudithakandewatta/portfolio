@@ -5,6 +5,7 @@ export const profile = {
   bio: "I'm a software engineering undergraduate who enjoys turning ideas into working products. I like clean code, thoughtful UI, and projects that solve a real problem from full-stack apps to ML-assisted tools.",
   location: 'Panadura, Sri Lanka',
   email: 'mudithasankalpa3@gmail.com',
+  phone: '+94 70 201 1367',
   resumeUrl: '/resume.pdf',
   avatar: '/images/profile.png',
   socials: {
@@ -29,7 +30,7 @@ export const skills: { category: string; items: string[] }[] = [
   },
   {
     category: 'Databases',
-    items: ['MySQL', 'MongoDB', 'Neo4j', 'SQLite', 'NoSQL'],
+    items: ['MySQL', 'MongoDB', 'Neo4j', 'Cypher', 'SQLite', 'NoSQL'],
   },
   {
     category: 'AI / Machine Learning',
@@ -38,23 +39,30 @@ export const skills: { category: string; items: string[] }[] = [
       'Deep Learning',
       'NLP',
       'Computer Vision',
+      'CNN',
+      'Transfer Learning',
+      'BERT',
       'PyTorch',
       'TensorFlow',
       'Keras',
       'scikit-learn',
       'Hugging Face',
-      'RAG',
-      'LLMs',
-      'Spring AI',
-      'Streamlit',
     ],
   },
   {
+    category: 'LLMs & Knowledge Graphs',
+    items: ['LLMs', 'RAG', 'LLM Tool Calling', 'Spring AI', 'ChromaDB', 'Vector Databases', 'Knowledge Graphs', 'Streamlit'],
+  },
+  {
     category: 'Data & Analytics',
-    items: ['Pandas', 'NumPy', 'Matplotlib', 'Power BI', 'Excel', 'SPSS', 'Statistical Analysis'],
+    items: ['Pandas', 'NumPy', 'Matplotlib', 'Power BI', 'Excel', 'SPSS', 'Statistical Analysis', 'Data Visualization'],
   },
   {
     category: 'DevOps & Tools',
-    items: ['Git', 'GitHub Actions', 'CI/CD', 'Docker', 'Postman', 'Figma', 'Jira', 'Agile/Scrum'],
+    items: ['Git', 'GitHub', 'GitHub Actions', 'CI/CD', 'Docker', 'Postman', 'Jira', 'Agile/Scrum', 'Google Colab'],
+  },
+  {
+    category: 'Design & Media',
+    items: ['Figma', 'Canva', 'CapCut'],
   },
 ]

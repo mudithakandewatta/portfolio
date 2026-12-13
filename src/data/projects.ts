@@ -6,6 +6,8 @@ export interface Project {
   tags: string[]
   github?: string
   demo?: string
+  /** Link to a demo video (e.g. YouTube) — shown as "Demo video". */
+  video?: string
   featured?: boolean
 }
 
@@ -13,12 +15,22 @@ const GITHUB = 'https://github.com/Muditha-Sankalpa'
 
 export const projects: Project[] = [
   {
-    title: 'Crop Disease Detection',
+    title: 'Brain Tumour MRI Classification',
     description:
-      'A CNN classifier for 38 crop diseases across 14 crops (87K+ images), deployed as a Streamlit app with confidence-aware predictions and a user feedback loop for continual fine-tuning.',
-    image: 'crop-disease-detection',
-    tags: ['Python', 'TensorFlow', 'Keras', 'CNN', 'Streamlit', 'scikit-learn'],
-    github: `${GITHUB}/crop-disease-detection`,
+      'Fine-tuned an ImageNet-pretrained ResNet-50 to classify brain MRI scans into 4 classes, reaching 94% test accuracy (macro F1 0.94) and benchmarked against a custom CNN, VGG-16 and EfficientNet-B0.',
+    image: 'brain-tumour-mri',
+    tags: ['Python', 'PyTorch', 'ResNet-50', 'Transfer Learning', 'scikit-learn'],
+    github: `${GITHUB}/brain-tumour-mri-classification`,
+    video: 'https://youtu.be/MhG18jIB7dY',
+    featured: true,
+  },
+  {
+    title: 'UniFind – Campus Lost & Found',
+    description:
+      'A moderated lost-and-found platform for the University of Colombo with RBAC, audit logging, an admin dashboard and a claims review workflow, backed by Git Flow and GitHub Actions CI.',
+    image: 'campus-lost-and-found',
+    tags: ['Node.js', 'Express.js', 'MongoDB Atlas', 'React 18', 'Vite', 'JWT', 'GitHub Actions'],
+    github: `${GITHUB}/campus-lost-and-found`,
     featured: true,
   },
   {
@@ -31,21 +43,20 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    title: 'Crop Disease Detection',
+    description:
+      'A CNN classifier for 38 crop diseases across 14 crops (87K+ images), deployed as a Streamlit app with confidence-aware predictions and a user feedback loop for continual fine-tuning.',
+    image: 'crop-disease-detection',
+    tags: ['Python', 'TensorFlow', 'Keras', 'CNN', 'Streamlit', 'scikit-learn'],
+    github: `${GITHUB}/crop-disease-detection`,
+  },
+  {
     title: 'RegressAI – Regression & ANOVA Engine',
     description:
       'A statistical engine built from first principles in Java (matrix-based OLS, ANOVA, diagnostics, stepwise selection) with a Spring AI agent that fits models through tool calling.',
     image: 'anova-engine',
     tags: ['Java', 'Spring Boot', 'Spring AI', 'Spring Data JPA', 'REST APIs'],
     github: `${GITHUB}/RegressAI`,
-    featured: true,
-  },
-  {
-    title: 'UniFind – Campus Lost & Found',
-    description:
-      'A moderated lost-and-found platform for the University of Colombo with RBAC, audit logging, an admin dashboard and a claims review workflow, backed by Git Flow and GitHub Actions CI.',
-    image: 'campus-lost-and-found',
-    tags: ['Node.js', 'Express.js', 'MongoDB Atlas', 'React 18', 'Vite', 'JWT', 'GitHub Actions'],
-    github: `${GITHUB}/campus-lost-and-found`,
   },
   {
     title: 'MediShare – Medicine Redistribution Platform',
@@ -54,13 +65,5 @@ export const projects: Project[] = [
     image: 'medishare',
     tags: ['Java', 'Spring Boot', 'Spring Security (JWT)', 'Hibernate', 'MySQL', 'React'],
     github: `${GITHUB}/Medicine-Redistribution-System`,
-  },
-  {
-    title: 'Brain Tumour MRI Classification',
-    description:
-      'Fine-tuned an ImageNet-pretrained ResNet-50 to classify brain MRI scans into 4 classes, reaching 94% test accuracy (macro F1 0.94) and benchmarked against a custom CNN, VGG-16 and EfficientNet-B0.',
-    image: 'brain-tumour-mri',
-    tags: ['Python', 'PyTorch', 'ResNet-50', 'Transfer Learning', 'scikit-learn'],
-    github: `${GITHUB}/brain-tumour-mri-classification`,
   },
 ]

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { FiExternalLink, FiGithub, FiStar } from 'react-icons/fi'
+import { FiExternalLink, FiGithub, FiPlayCircle, FiStar } from 'react-icons/fi'
 import type { Project } from '../data/projects'
 import { createImageResolver } from '../lib/images'
 
@@ -16,16 +16,27 @@ export default function ProjectCard({ project, index }: { project: Project; inde
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
-      className={`group rounded-2xl border bg-surface overflow-hidden transition-colors flex flex-col ${
+      style={
         project.featured
-          ? 'border-accent/70 ring-1 ring-accent/30 hover:border-accent'
-          : 'border-border hover:border-accent/60'
+          ? {
+              border: '2px solid transparent',
+              background:
+                'linear-gradient(var(--color-surface), var(--color-surface)) padding-box, linear-gradient(135deg, var(--color-accent), var(--color-accent-2)) border-box',
+              boxShadow: '0 14px 44px -16px var(--color-accent)',
+            }
+          : undefined
+      }
+      className={`group rounded-2xl overflow-hidden transition-colors flex flex-col ${
+        project.featured ? '' : 'border border-border bg-surface hover:border-accent/60'
       }`}
     >
-      <div className="relative aspect-[8/5] overflow-hidden bg-surface-2">
+      <div className="relative aspect-[2.08/1] overflow-hidden bg-surface-2">
         {project.featured && (
-          <span className="absolute top-3 left-3 z-10 flex items-center gap-1 rounded-full bg-accent text-white text-xs font-medium px-2.5 py-1 shadow-lg">
-            <FiStar size={12} /> Featured
+          <span
+            className="absolute top-3 left-3 z-10 flex items-center gap-1.5 rounded-full text-white text-xs font-semibold px-3 py-1.5 shadow-lg"
+            style={{ background: 'linear-gradient(135deg, var(--color-accent), var(--color-accent-2))' }}
+          >
+            <FiStar size={13} fill="currentColor" /> Featured
           </span>
         )}
         <img
@@ -60,6 +71,16 @@ export default function ProjectCard({ project, index }: { project: Project; inde
               className="flex items-center gap-1.5 text-sm text-text-muted hover:text-text transition-colors"
             >
               <FiGithub size={16} /> Code
+            </a>
+          )}
+          {project.video && (
+            <a
+              href={project.video}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 text-sm text-text-muted hover:text-text transition-colors"
+            >
+              <FiPlayCircle size={16} /> Demo video
             </a>
           )}
           {project.demo && (
